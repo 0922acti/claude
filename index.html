@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">Japanese Support Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="heading">Japanese Support Demo</h1>
+    <nav class="lang-switch" aria-label="Language switch">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ja">日本語</button>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 data-i18n="greetingHeading">Greeting</h2>
+      <p data-i18n="greeting">Hello! Welcome to the Japanese support demo.</p>
+    </section>
+
+    <section>
+      <h2 data-i18n="formHeading">Try it</h2>
+      <label for="name-input" data-i18n="nameLabel">Your name:</label>
+      <input id="name-input" type="text" data-i18n-placeholder="namePlaceholder" placeholder="Enter your name">
+      <button id="greet-btn" type="button" data-i18n="greetBtn">Greet me</button>
+      <p id="greet-output" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="dateHeading">Today's date</h2>
+      <p id="today"></p>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

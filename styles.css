@@ -1,0 +1,75 @@
+:root {
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
+    "Segoe UI", system-ui, sans-serif;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lang-switch button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lang-switch button.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+input,
+#greet-btn {
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+#greet-btn {
+  background: #10b981;
+  color: #fff;
+  border-color: #10b981;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+#greet-output {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: #047857;
+}
