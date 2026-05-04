@@ -1,37 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="title">Japanese Support Demo</title>
+  <title data-i18n="title">行政書士 受託案件・顧客管理</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1 data-i18n="heading">Japanese Support Demo</h1>
+    <h1 data-i18n="heading">行政書士 受託案件・顧客管理</h1>
     <nav class="lang-switch" aria-label="Language switch">
-      <button type="button" data-lang="en">English</button>
       <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
     </nav>
   </header>
 
   <main>
-    <section>
-      <h2 data-i18n="greetingHeading">Greeting</h2>
-      <p data-i18n="greeting">Hello! Welcome to the Japanese support demo.</p>
+    <section class="card">
+      <h2 data-i18n="intakeHeading">案件入力</h2>
+      <form id="case-form">
+        <div class="grid">
+          <label><span data-i18n="sourceLabel">流入元</span>
+            <select id="source">
+              <option value="voice" data-i18n="sourceVoice">音声入力</option>
+              <option value="line" data-i18n="sourceLine">LINE</option>
+              <option value="wechat" data-i18n="sourceWechat">WeChat</option>
+              <option value="email" data-i18n="sourceEmail">メール</option>
+            </select>
+          </label>
+          <label><span data-i18n="companyLabel">商号</span><input id="company" required></label>
+          <label><span data-i18n="contactLabel">担当者</span><input id="contact"></label>
+          <label><span data-i18n="referrerLabel">紹介者</span><input id="referrer"></label>
+          <label><span data-i18n="workLabel">業務内容</span><input id="work" required></label>
+          <label><span data-i18n="workTypeLabel">業務区分</span><input id="workType"></label>
+          <label><span data-i18n="deadlineLabel">期限</span><input id="deadline" type="date" required></label>
+          <label><span data-i18n="statusLabel">ステータス</span>
+            <select id="status">
+              <option>未着手</option><option>進行中</option><option>申請済み</option><option>完了</option>
+            </select>
+          </label>
+          <label><span data-i18n="acceptedLabel">受任日</span><input id="accepted" type="date"></label>
+          <label><span data-i18n="ownerLabel">担当行政書士</span><input id="owner"></label>
+          <label><span data-i18n="taskLabel">期限管理タスク</span><input id="task"></label>
+          <label class="checkbox"><input id="correction" type="checkbox"><span data-i18n="correctionLabel">補正あり</span></label>
+        </div>
+        <button type="submit" id="save-btn" data-i18n="saveBtn">案件を追加</button>
+      </form>
     </section>
 
-    <section>
-      <h2 data-i18n="formHeading">Try it</h2>
-      <label for="name-input" data-i18n="nameLabel">Your name:</label>
-      <input id="name-input" type="text" data-i18n-placeholder="namePlaceholder" placeholder="Enter your name">
-      <button id="greet-btn" type="button" data-i18n="greetBtn">Greet me</button>
-      <p id="greet-output" aria-live="polite"></p>
+    <section class="card">
+      <h2 data-i18n="todoHeading">手続きチェック / 毎日のTODO</h2>
+      <button type="button" id="notify-btn" data-i18n="notifyBtn">プッシュ通知を有効化</button>
+      <ul id="today-todo"></ul>
     </section>
 
-    <section>
-      <h2 data-i18n="dateHeading">Today's date</h2>
-      <p id="today"></p>
+    <section class="card">
+      <h2 data-i18n="listHeading">案件一覧</h2>
+      <div id="case-list"></div>
     </section>
   </main>
 

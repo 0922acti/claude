@@ -1,32 +1,21 @@
-# Japanese Support Demo / 日本語サポートデモ
+# 行政書士業務向け 受託案件管理・顧客管理アプリ（プロトタイプ）
 
-A minimal static web page that demonstrates English / Japanese (日本語) UI
-switching using a small `data-i18n` based translation layer.
+静的HTML/JSで動く、行政書士向けの案件管理プロトタイプです。
 
-最小構成の静的ウェブページで、`data-i18n` ベースの簡易翻訳レイヤーを使って
-英語と日本語のUI切り替えを行います。
+## 実装済み機能
 
-## Features / 機能
+- 案件入力（流入元: 音声/LINE/WeChat/メール）
+- 管理項目: 商号、担当者、紹介者、業務内容、業務区分、期限、ステータス、受任日、担当行政書士、期限管理タスク、補正有無
+- 手続きチェック項目を毎日のTODOとして表示
+- 案件一覧表示
+- ブラウザ通知APIを使った簡易プッシュ通知（許可時）
+- 日本語/英語切替
+- LocalStorage保存
 
-- Language toggle between English and 日本語
-- Browser language auto-detection (defaults to Japanese for `ja-*`)
-- Preference persisted via `localStorage`
-- Locale-aware date formatting via `Intl.DateTimeFormat`
-- Japanese-friendly font stack (Hiragino, Yu Gothic, Meiryo)
+## 起動
 
-## Run / 実行方法
-
-Just open `index.html` in a browser, or serve the directory:
-
-```sh
+```bash
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
-
-## Files / ファイル構成
-
-- `index.html` — markup with `data-i18n` keys
-- `i18n.js` — translation dictionaries (`en` / `ja`) and DOM application
-- `app.js` — language detection, toggle, and date rendering
-- `styles.css` — styling with a Japanese-aware font stack
+`http://localhost:8000` を開いて確認してください。
